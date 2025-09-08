@@ -1,65 +1,106 @@
-# BU PROJE NE YAPIYOR? (Mala Anlatır Gibi)
+---
 
-Bu proje, internetteki bir oyuncak dükkanı gibi çalışıyor. Yani insanlar bilgisayardan veya telefondan girip ürünlere bakabiliyor, beğendiklerini sepete atabiliyor, isterse satın alabiliyor. Her şeyin kolay ve güvenli olması için özel kurallar ve araçlar kullanıyoruz.
+# Technologies Used
+
+**Next.js 13**, **React**, **TypeScript**, **Prisma ORM**, **MongoDB**, **Tailwind CSS**, **Firebase Authentication**, **NextAuth.js**, **Cloud Storage**
 
 ---
 
-# PROJEDE NELER VAR?
-- **Ürünler:** Dükkan rafındaki oyuncaklar gibi, hepsi listeleniyor.
-- **Sepet:** Beğendiğin ürünleri bir araya topladığın alışveriş arabası.
-- **Kullanıcı:** Dükkanın kapısından giren müşteri gibi, giriş yapabiliyor, kayıt olabiliyor.
-- **Ödeme:** Kasaya gidip ödeme yapmak gibi.
+# Next.js E-Commerce Project
+
+This project is a full-featured e-commerce platform built with modern web technologies. Users can browse products, add them to the cart, register, log in, and place orders. The admin panel allows for product management and order tracking.
 
 ---
 
-# KULLANILAN ARAÇLAR (TEKNOLOJİLER)
-- **Next.js:** Sitenin iskeleti. Bir evin duvarları gibi.
-- **TypeScript:** Her şeyin ne olduğunu önceden söyleyen etiketler. Yanlış kutuya yanlış oyuncak koymamak için.
-- **Prisma:** Veritabanı ile konuşan tercüman. "Bana tüm ürünleri ver" gibi istekleri anlar.
-- **MongoDB:** Büyük bir depo. Tüm ürünler, kullanıcılar burada saklanıyor.
-- **Tailwind CSS:** Sitenin boyası, süsü. Her şeyi güzel gösteriyor.
+## Features
+
+- User registration and login with secure authentication
+- Product listing and detail pages with category filtering
+- Cart management: add, remove, and view products
+- Admin panel for product and order management
+- Order history for users and admin
+- Responsive, modern, and elegant design for all devices
 
 ---
 
-# KODLARIN AÇIKLAMASI (SATIR SATIR, BLOK BLOK)
+## Project Structure
 
-## 1. Giriş (Login) Bileşeni
+The project is organized for scalability and maintainability:
 
-```tsx
-"use client" // Bu dosya tarayıcıda çalışacak demek
-import { useForm } from "react-hook-form" // Formları kolayca yönetmek için
-import { signIn } from "next-auth/react" // Giriş işlemini yapan sihirli fonksiyon
-import { useRouter } from "next/navigation" // Sayfa değiştirmek için
-import toast from "react-hot-toast" // Ekrana mesaj çıkarmak için
-import { useEffect } from "react" // Bir şey olunca tepki vermek için
+- `app/` – Pages, layouts, and routes
+- `components/` – All UI components
+- `hooks/` – Custom React hooks
+- `libs/` – Firebase and Prisma configuration
+- `pages/` – Next.js API routes (legacy)
+- `prisma/` – Prisma schema
+- `provider/` – Context providers
+- `public/` – Static files and images
+- `scripts/` – Helper scripts
+- `utils/` – Utility functions
 
-const LoginClient = ({currentUser}) => {
-  const router = useRouter(); // Yönlendirme aracı
-  const { register, handleSubmit, formState: { errors } } = useForm(); // Formun içini ve hatalarını tutar
+---
 
-  const onSubmit = (data) => {
-    signIn('credentials', { ...data, redirect: false }).then((callback) => {
-      if(callback?.ok){
-        router.push('/cart') // Giriş başarılıysa sepete gönder
-        toast.success('Giriş başarılı!') // Başarı mesajı
-      }
-      if(callback?.error){
-        toast.error(callback.error) // Hata mesajı
-      }
-    })
-  }
+## Getting Started
 
-  useEffect(() => {
-    if(currentUser){
-      router.push('/cart') // Zaten giriş yaptıysa sepete gönder
-    }
-  }, [])
+1. **Clone the repository:**
 
-  return (
-    // ...formun ekrana çizilmesi...
-  )
+- `git clone https://github.com/ErkaySen26/Nextjs-Ecommerce-Project.git`
+- `cd next13-youtube-content-main`
+
+2. **Install dependencies:**
+
+- `npm install`
+
+3. **Set up environment variables:**
+
+- Create a `.env` file and add the required keys
+
+4. **Run database migrations:**
+
+- `npx prisma migrate dev`
+
+5. **Start the development server:**
+
+- `npm run dev`
+
+---
+
+## Contributing
+
+Contributions are welcome! Please open an issue before submitting a pull request.
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+
+---
+
+**Developer:** [Erkay Şen](https://github.com/ErkaySen26)
+signIn('credentials', { ...data, redirect: false }).then((callback) => {
+if(callback?.ok){
+router.push('/cart') // Giriş başarılıysa sepete gönder
+toast.success('Giriş başarılı!') // Başarı mesajı
 }
-```
+if(callback?.error){
+toast.error(callback.error) // Hata mesajı
+}
+})
+}
+
+useEffect(() => {
+if(currentUser){
+router.push('/cart') // Zaten giriş yaptıysa sepete gönder
+}
+}, [])
+
+return (
+// ...formun ekrana çizilmesi...
+)
+}
+
+````
 
 **Açıklama:**
 - Formu doldurunca, bilgiler kontrol edilir. Doğruysa sepete yönlendirilir, yanlışsa hata gösterilir.
@@ -84,9 +125,10 @@ const Footer = () => {
     </footer>
   );
 };
-```
+````
 
 **Açıklama:**
+
 - Sitenin en altında, dükkanın tabelası gibi bilgiler var.
 - Sosyal medya ikonları, iletişim ve hızlı linkler burada.
 
@@ -103,6 +145,7 @@ function addToCart(product) {
 ```
 
 **Açıklama:**
+
 - Sepet, bir alışveriş arabası gibi. İçine ürün ekleyip çıkarabiliyoruz.
 
 ---
@@ -121,6 +164,7 @@ export default function handler(req, res) {
 ```
 
 **Açıklama:**
+
 - Mutfaktaki aşçı gibi, arka planda veri işlerini yapar.
 - GET: Rafları göster. POST: Yeni ürün ekle.
 
@@ -137,6 +181,7 @@ model Product {
 ```
 
 **Açıklama:**
+
 - Her ürünün bir kimliği, adı ve fiyatı var.
 - Veritabanında ürünleri bu şekilde saklıyoruz.
 
@@ -153,6 +198,7 @@ interface User {
 ```
 
 **Açıklama:**
+
 - Kullanıcıların hangi bilgileri olacağını söylüyoruz.
 
 ---
@@ -160,12 +206,11 @@ interface User {
 ## 7. Stil Verme (Tailwind CSS)
 
 ```tsx
-<div className="bg-orange-700 text-white p-4 rounded shadow">
-  Merhaba!
-</div>
+<div className="bg-orange-700 text-white p-4 rounded shadow">Merhaba!</div>
 ```
 
 **Açıklama:**
+
 - Kutunun rengi, yazısı, kenarı ve gölgesi ayarlanıyor.
 
 ---
