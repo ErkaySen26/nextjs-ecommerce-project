@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { uploadBytesResumable } from "firebase/storage";
-import { storage } from "./firebase"; // Adjust the import based on your project structure
+import { uploadBytesResumable, ref } from "firebase/storage";
+import { storage } from "../../libs/firebase";
 
 const ImageUploader = () => {
-  const [img, setImg] = useState(null);
+  const [img, setImg] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleUpload = () => {
@@ -36,7 +36,18 @@ const ImageUploader = () => {
 
   return (
     <div>
-      {/* Your file input and other components */}
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => {
+          if (e.target.files && e.target.files[0]) {
+            setImg(e.target.files[0]);
+          } else {
+            setImg(null);
+          }
+        }}
+        disabled={isLoading}
+      />
       <button onClick={handleUpload} disabled={isLoading}>
         {isLoading ? "Uploading..." : "Upload Image"}
       </button>
