@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import prisma from '@/libs/prismadb'
 import { getCurrentUser } from "@/app/actions/getCurrentUser";
 import { NextResponse } from "next/server";
