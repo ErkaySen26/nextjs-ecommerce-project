@@ -1,51 +1,34 @@
-import prisma from '@/libs/prismadb'
+import { products } from './../../utils/Products';
 
 export interface IProductParams{
     category?: string | null
     search?: string | null
 }
 
-export default async function getProducts(params:IProductParams) {
+export default async function getProducts(params: IProductParams) {
     try {
-        const {category, search} = params;
-        let searchString = search;
-        if(!search){
-           searchString = ""
-        }
-        let query: any = {}
+        const { category, search } = params;
 
-        if(category){
-            query.category = category
-        }
-        const products = await prisma.product.findMany({
-            where:{
-                ...query,
-                OR: [
-                    {
-                        name: {
-                            contains: searchString,
-                            mode: 'insensitive'
-                        },
-                        description: {
-                            contains: searchString,
-                            mode: 'insensitive'
-                        },
-                    }
-                ]
-            },
-            include: {
-                reviews:{
-                    include:{
-                        user: true
-                    },
-                    orderBy:{
-                        createdDate: "desc"
-                    }
-                }
-            }
-        })
+        let filteredProducts = [...products];
 
-        return products;
+        // Kategori filtresi
+        if (category) {
+            filteredProducts = filteredProducts.filter(product =>
+                product.category === category
+            );
+        }
+
+        // Arama filtresi
+        if (search) {
+            const searchTerm = search.toLowerCase();
+            filteredProducts = filteredProducts.filter(product =>
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.brand.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        return filteredProducts;
     } catch (error: any) {
         throw new Error(error)
     }

@@ -1,10 +1,25 @@
-import {RxAvatar} from 'react-icons/rx'
-interface AvatarProps {
-    image?: string
-}
-const Avatar:React.FC<AvatarProps> = ({image}) => {
-   if(image) return <img src={image} alt="" />
-   return <div><RxAvatar/></div>
-}
+import { RxAvatar } from "react-icons/rx";
+import Image from "next/image";
 
-export default Avatar
+interface AvatarProps {
+  image?: string | null;
+}
+const Avatar: React.FC<AvatarProps> = ({ image }) => {
+  if (image)
+    return (
+      <Image
+        src={image}
+        alt="Avatar"
+        width={40}
+        height={40}
+        className="rounded-full"
+      />
+    );
+  return (
+    <div>
+      <RxAvatar size={40} />
+    </div>
+  );
+};
+
+export default Avatar;

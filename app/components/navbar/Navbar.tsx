@@ -1,34 +1,24 @@
-import { getCurrentUser } from "@/app/actions/getCurrentUser";
 import CardCount from "./CardCount";
 import HamburgerMenu from "./HamburgerMenu";
 import Logo from "./Logo";
 import Search from "./Search";
 import User from "./User";
 
-const Navbar = async () => {
-  const currentUser = await getCurrentUser();
-  const convertedUser = currentUser
-    ? {
-        ...currentUser,
-        emailVerified: currentUser.emailVerified
-          ? new Date(currentUser.emailVerified)
-          : new Date(0),
-        createdAt: currentUser.createdAt
-          ? new Date(currentUser.createdAt)
-          : new Date(0),
-        updatedAt: currentUser.updatedAt
-          ? new Date(currentUser.updatedAt)
-          : new Date(0),
-      }
-    : null;
+const Navbar = () => {
   return (
-    <div className="flex items-center justify-between gap-3 md:gap-10 px-3 md:px:10 h-16 bg-orange-600 text-slate-100">
-      <Logo />
-      <Search />
-      <CardCount />
-      <User currentUser={convertedUser} />
-      <HamburgerMenu />
-    </div>
+    <nav className="sticky top-0 z-50 bg-white shadow-lg border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <Logo />
+          <Search />
+          <div className="flex items-center gap-4">
+            <CardCount />
+            <User />
+            <HamburgerMenu />
+          </div>
+        </div>
+      </div>
+    </nav>
   );
 };
 

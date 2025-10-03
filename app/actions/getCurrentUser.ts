@@ -1,7 +1,5 @@
-import { authOptions } from "@/pages/api/auth/[...nextauth]";
 import { getServerSession } from "next-auth";
-import prisma from '@/libs/prismadb'
-
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
 export async function getSession() {
     return await getServerSession(authOptions)
@@ -14,22 +12,29 @@ export async function getCurrentUser() {
         if (!session?.user?.email) {
             return null
         }
-        const currentUser = await prisma.user.findUnique({
-            where: {
-                email: session?.user?.email
+
+        // Geçici olarak mock user döndürüyoruz
+        if (session?.user?.email === "admin@burada.com") {
+            return {
+                id: "admin-id",
+                name: "Admin User",
+                email: "admin@burada.com",
+                role: "ADMIN",
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                emailVerified: null
             }
-        })
-        if (!currentUser) {
-            return null
         }
 
         return {
-            ...currentUser,
-            createdAt: currentUser.createdAt.toISOString(),
-            updatedAt: currentUser.updateAt.toISOString(),
-            emailVerified: currentUser.emailVerified?.toISOString() || null
+            id: session.user.email,
+            name: session.user.name || "User",
+            email: session.user.email,
+            role: "USER",
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+            emailVerified: null
         }
-
 
     } catch (error: any) {
         return null

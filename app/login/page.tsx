@@ -1,12 +1,9 @@
-import { getCurrentUser } from "../actions/getCurrentUser";
-import { convertUserDates } from "@/utils/convertUser";
 import LoginClient from "../components/auth/LoginClient";
 
-const Login = async () => {
-  const currentUser = await getCurrentUser();
+const Login = () => {
   return (
     <div>
-      <LoginClient currentUser={convertUserDates(currentUser)} />
+      <LoginClient />
     </div>
   );
 };
